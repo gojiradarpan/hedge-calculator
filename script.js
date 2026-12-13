@@ -175,16 +175,16 @@ function calculateHedge(odds, step, box) {
   }
 
   const strategies = [
-    { name: "Unbiased",                    shares: sharesUnbiased(odds), roundUp: false },
-    { name: "Biased towards original bet", shares: sharesTowards(odds, 0), roundUp: true },
-    { name: "Biased towards hedge bet" + (outcomes > 2 ? "s" : ""), shares: sharesAgainst(odds, 0), roundUp: false },
+    { name: "Unbiased",                    cls: "group-unbiased", shares: sharesUnbiased(odds), roundUp: false },
+    { name: "Biased towards original bet", cls: "group-original", shares: sharesTowards(odds, 0), roundUp: true },
+    { name: "Biased towards hedge bet" + (outcomes > 2 ? "s" : ""), cls: "group-hedge", shares: sharesAgainst(odds, 0), roundUp: false },
   ];
 
   const names = odds.map((o, i) => (i === 0 ? "Original bet" : "Hedge bet " + i));
 
   let html = tableStart();
   for (const s of strategies) {
-    html += `<tr class="group"><td colspan="5">${s.name}</td></tr>`;
+    html += `<tr class="group ${s.cls}"><td colspan="5">${s.name}</td></tr>`;
     if (s.shares === null) {
       html += notPossibleRow();
       continue;
@@ -213,16 +213,16 @@ function calculateFunds(odds, step, box) {
 
   const others = odds.map((o, i) => i).filter(i => i !== f);
   const strategies = [
-    { name: "Unbiased",                  shares: sharesUnbiased(odds), breakEven: [] },
-    { name: "Biased towards " + favName, shares: sharesTowards(odds, f), breakEven: others },
-    { name: "Biased towards the other outcome" + (outcomes > 2 ? "s" : ""), shares: sharesAgainst(odds, f), breakEven: [f] },
+    { name: "Unbiased",                  cls: "group-unbiased", shares: sharesUnbiased(odds), breakEven: [] },
+    { name: "Biased towards " + favName, cls: "group-original", shares: sharesTowards(odds, f), breakEven: others },
+    { name: "Biased towards the other outcome" + (outcomes > 2 ? "s" : ""), cls: "group-hedge", shares: sharesAgainst(odds, f), breakEven: [f] },
   ];
 
   const names = odds.map((o, i) => "Outcome " + (i + 1));
 
   let html = tableStart();
   for (const s of strategies) {
-    html += `<tr class="group"><td colspan="5">${s.name}</td></tr>`;
+    html += `<tr class="group ${s.cls}"><td colspan="5">${s.name}</td></tr>`;
     if (s.shares === null) {
       html += notPossibleRow();
       continue;
