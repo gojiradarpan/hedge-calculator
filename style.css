@@ -106,3 +106,22 @@ footer { color: #6b6860; font-size: 0.85rem; margin-top: 24px; text-align: cente
   .tabs { flex-wrap: wrap; }
   .grid { grid-template-columns: 1fr; }
 }
+
+/* Results colours: each column gets its own colour */
+table.results th:nth-child(2) { color: #60a5fa; }  /* Stake */
+table.results th:nth-child(3) { color: #fbbf24; }  /* Odds */
+table.results th:nth-child(4) { color: #c084fc; }  /* Return */
+table.results tr:not(.group):not(.total) td:nth-child(2) { color: #60a5fa; }
+table.results tr:not(.group):not(.total) td:nth-child(3) { color: #fbbf24; }
+table.results tr:not(.group):not(.total) td:nth-child(4) { color: #c084fc; }
+
+/* Section headings: each one gets its own text colour */
+table.results tr.group-unbiased td { color: #2dd4bf; }  /* teal */
+table.results tr.group-original td { color: #fb923c; }  /* orange */
+table.results tr.group-hedge td    { color: #f472b6; }  /* pink */
+
+/* Total staked rows: slightly lighter background */
+table.results tr.total td { background: rgba(255, 255, 255, 0.06); }
+
+/* Profit / loss in bold */
+table.results .pos, table.results .neg { font-weight: bold; }
