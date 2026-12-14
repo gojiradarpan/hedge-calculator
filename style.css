@@ -23,11 +23,16 @@ body {
 }
 main { width: 100%; max-width: 760px; }
 
-.back {
-  display: inline-block; margin-bottom: 24px;
-  color: var(--text); font-weight: bold; text-decoration: none;
+.site-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line);
 }
-.back:hover { color: var(--accent); }
+.site-nav a {
+  color: var(--text); font-weight: 600; font-size: 15.2px; text-decoration: none;
+}
+.site-nav a:hover { color: var(--accent); }
+.home { display: flex; align-items: center; gap: 10px; }
+.home img { width: 36px; height: 36px; }
 
 h1 {
   font-size: 2.4rem; line-height: 1.1; margin: 0 0 8px;
