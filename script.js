@@ -24,13 +24,13 @@ function boostOdds(odds, boost) {
   return odds * (1 + boost / 100);
 }
 
-// Shows the new odds under the boost box while typing.
+// Shows the new odds next to the "Odds" heading while typing.
 function showBoostedOdds() {
   const odds = readOdds(document.getElementById("odds1").value);
   const boost = readBoost();
   const show = odds > 1 && boost > 0;
   document.getElementById("new-odds").textContent = show
-    ? "New odds: " + boostOdds(odds, boost).toFixed(3)
+    ? "→ " + boostOdds(odds, boost).toFixed(3)
     : "";
 }
 
