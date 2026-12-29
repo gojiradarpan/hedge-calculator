@@ -67,6 +67,21 @@ input, select {
 }
 input:focus, select:focus { outline: none; border-color: var(--accent); }
 input::placeholder { color: #6b6860; }
+/* Dropdown: hide the browser's own arrow and draw one in its own rounded box */
+.select-box { position: relative; }
+.select-box select { appearance: none; -webkit-appearance: none; padding-right: 46px; cursor: pointer; }
+.select-box::before {  /* the small box */
+  content: ""; position: absolute; top: 5px; right: 5px; bottom: 5px; width: 32px;
+  background: var(--line); border-radius: 5px; pointer-events: none;
+}
+.select-box::after {  /* the arrow */
+  content: ""; position: absolute; top: 50%; right: 17px; width: 8px; height: 8px;
+  border: solid var(--text); border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg); pointer-events: none;
+}
+.select-box:hover::before { background: var(--accent); }
+.select-box:hover::after { border-color: var(--bg); }
+
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
 
 table.inputs { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
