@@ -218,8 +218,9 @@ function calculate(showErrors) {
   }
   odds[0] = boostOdds(odds[0], boost);
 
-  if (Number(document.getElementById(needed[0]).value) <= 0) {
-    stop("Please enter an amount above 0.");
+  const amount = readOdds(document.getElementById(needed[0]).value);
+  if (isNaN(amount) || amount <= 0) {
+    stop("Please enter a valid amount above 0.");
     return;
   }
 
@@ -231,7 +232,7 @@ function calculate(showErrors) {
 }
 
 function calculateHedge(odds, step, box) {
-  const S = Number(document.getElementById("stake").value);
+  const S = readOdds(document.getElementById("stake").value);
 
   const strategies = [
     { name: "Unbiased",                    cls: "group-unbiased", shares: sharesUnbiased(odds), roundUp: false },
@@ -261,7 +262,7 @@ function calculateHedge(odds, step, box) {
 }
 
 function calculateFunds(odds, step, box) {
-  const T = Number(document.getElementById("total").value);
+  const T = readOdds(document.getElementById("total").value);
   const f = Number(document.getElementById("favour").value);
   const favName = "Outcome " + (f + 1);
 
