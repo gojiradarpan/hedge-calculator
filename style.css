@@ -81,21 +81,13 @@ table.inputs td:first-child { white-space: nowrap; font-weight: bold; }
 
 /* The new odds sit inside the odds box, on the right */
 .odds-box { position: relative; }
-#odds1 { padding-right: 76px; }
+#odds1 { padding-right: 84px; }
 #new-odds {
   position: absolute; right: 10px; bottom: 0; line-height: 38px;
   color: var(--accent); font-size: 0.9rem; font-weight: bold;
   pointer-events: none;
 }
 .na { color: var(--muted); font-style: italic; }
-
-button.calc {
-  width: 100%; padding: 8px 14px; font-family: inherit; font-size: 1rem; font-weight: bold;
-  background: none; color: var(--text); border: 2px solid var(--text);
-  text-transform: uppercase; letter-spacing: 1px; cursor: pointer;
-  border-radius: 8px;
-}
-button.calc:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 
 .result { margin-top: 20px; overflow-x: auto; }
 table.results { width: 100%; border-collapse: collapse; font-size: 0.9rem; }

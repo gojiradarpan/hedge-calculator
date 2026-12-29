@@ -184,25 +184,44 @@ function updateForm() {
 }
 
 
-function calculate() {
+// Runs every time a value changes.
+// showErrors is false while typing, so half-typed odds like "1." don't show an error.
+function calculate(showErrors) {
   const box = document.getElementById("result");
   const step = STEP;
+
+  function stop(message) {
+    box.innerHTML = showErrors && message ? `<div class="error">${message}</div>` : "";
+  }
+
+  // Wait until every needed box has a value
+  const needed = [mode === "hedge" ? "stake" : "total"];
+  for (let i = 1; i <= outcomes; i++) needed.push("odds" + i);
+  if (needed.some(id => document.getElementById(id).value.trim() === "")) {
+    stop("");
+    return;
+  }
 
   const odds = [];
   for (let i = 1; i <= outcomes; i++) {
     odds.push(readOdds(document.getElementById("odds" + i).value));
   }
   if (odds.some(o => isNaN(o) || o <= 1)) {
-    box.innerHTML = `<div class="error">Please enter valid odds for every bet (decimal odds must be above 1).</div>`;
+    stop("Please enter valid odds for every bet (decimal odds must be above 1).");
     return;
   }
 
   const boost = readBoost();
   if (isNaN(boost) || boost < 0) {
-    box.innerHTML = `<div class="error">Please enter a valid odds boost, like 15 for 15% (or leave it empty).</div>`;
+    stop("Please enter a valid odds boost, like 15 for 15% (or leave it empty).");
     return;
   }
   odds[0] = boostOdds(odds[0], boost);
+
+  if (Number(document.getElementById(needed[0]).value) <= 0) {
+    stop("Please enter an amount above 0.");
+    return;
+  }
 
   if (mode === "hedge") {
     calculateHedge(odds, step, box);
@@ -213,10 +232,6 @@ function calculate() {
 
 function calculateHedge(odds, step, box) {
   const S = Number(document.getElementById("stake").value);
-  if (document.getElementById("stake").value === "" || isNaN(S) || S <= 0) {
-    box.innerHTML = `<div class="error">Please enter the stake of your original bet.</div>`;
-    return;
-  }
 
   const strategies = [
     { name: "Unbiased",                    cls: "group-unbiased", shares: sharesUnbiased(odds), roundUp: false },
@@ -246,12 +261,7 @@ function calculateHedge(odds, step, box) {
 }
 
 function calculateFunds(odds, step, box) {
-  const input = document.getElementById("total").value;
-  const T = Number(input);
-  if (input === "" || isNaN(T) || T <= 0) {
-    box.innerHTML = `<div class="error">Please enter your total funds.</div>`;
-    return;
-  }
+  const T = Number(document.getElementById("total").value);
   const f = Number(document.getElementById("favour").value);
   const favName = "Outcome " + (f + 1);
 
@@ -301,3 +311,8 @@ function rows(names, stakes, odds) {
 }
 
 updateForm();
+
+// "input" happens on every key press, "change" when you leave a box.
+const card = document.querySelector(".card");
+card.addEventListener("input", () => calculate(false));
+card.addEventListener("change", () => calculate(true));
