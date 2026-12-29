@@ -130,14 +130,7 @@ footer { color: #6b6860; font-size: 0.85rem; margin-top: 24px; text-align: cente
   table.inputs tr.head, table.inputs .stake-col.na { display: none; }
   .phone-label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
   table.inputs td { padding: 0; }
-  #row1 { display: grid; gap: 10px; margin-bottom: 18px; }
-  #row2, #row3, #row4 {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-    align-items: center; margin-bottom: 10px;
-  }
-  #label2::after, #label3::after, #label4::after {
-    content: " odds"; color: var(--muted); font-weight: normal;
-  }
+  table.inputs tr { display: grid; gap: 10px; margin-bottom: 18px; }
   .odds-boost { gap: 10px; }
   .odds-boost > .boost { flex-basis: 95px; }
 

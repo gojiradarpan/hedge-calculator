@@ -144,6 +144,13 @@ function setOutcomes(n) {
   loadTab();
 }
 
+// Bet 0 is the original bet. With 2 outcomes there is only one hedge bet,
+// so it doesn't need a number.
+function betName(i) {
+  if (i === 0) return "Original bet";
+  return outcomes === 2 ? "Hedge bet" : "Hedge bet " + i;
+}
+
 function updateForm() {
   const hedge = mode === "hedge";
 
@@ -158,7 +165,7 @@ function updateForm() {
   for (let i = 1; i <= 4; i++) {
     document.getElementById("row" + i).classList.toggle("hidden", i > outcomes);
     document.getElementById("label" + i).textContent = hedge
-      ? (i === 1 ? "Original bet" : "Hedge bet " + (i - 1))
+      ? betName(i - 1)
       : "Outcome " + i;
   }
 
@@ -210,7 +217,7 @@ function calculateHedge(odds, step, box) {
     { name: "Biased towards hedge bet" + (outcomes > 2 ? "s" : ""), cls: "group-hedge", shares: sharesAgainst(odds, 0), roundUp: false },
   ];
 
-  const names = odds.map((o, i) => (i === 0 ? "Original bet" : "Hedge bet " + i));
+  const names = odds.map((o, i) => betName(i));
 
   let html = tableStart();
   for (const s of strategies) {
