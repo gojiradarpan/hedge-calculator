@@ -74,11 +74,19 @@ table.inputs th { text-align: left; color: var(--muted); font-weight: normal; fo
 table.inputs td { padding: 6px; }
 table.inputs td:first-child { white-space: nowrap; font-weight: bold; }
 /* Odds and boost share the space of one odds box */
-.odds-boost { display: flex; gap: 6px; align-items: flex-end; }
+.odds-boost { display: flex; gap: 6px; width: 0; min-width: 100%; }  /* never makes the column wider */
 .odds-boost > * { flex: 1; min-width: 0; }
-.odds-boost input { width: 0; }  /* keeps the Odds column its original size */
 .odds-boost > .boost { flex: 0 0 80px; }
-#new-odds { color: var(--accent); font-weight: bold; white-space: nowrap; }
+.phone-label { display: none; }
+
+/* The new odds sit inside the odds box, on the right */
+.odds-box { position: relative; }
+#odds1 { padding-right: 76px; }
+#new-odds {
+  position: absolute; right: 10px; bottom: 0; line-height: 38px;
+  color: var(--accent); font-size: 0.9rem; font-weight: bold;
+  pointer-events: none;
+}
 .na { color: var(--muted); font-style: italic; }
 
 button.calc {
@@ -116,10 +124,28 @@ footer { color: #6b6860; font-size: 0.85rem; margin-top: 24px; text-align: cente
   h1 { font-size: 1.8rem; }
   .tabs { flex-wrap: wrap; }
   .grid { grid-template-columns: 1fr; }
-  table.inputs td, table.inputs th { padding: 6px 3px; }
-  table.inputs td:first-child { font-size: 0.85rem; }
-  table.inputs input { padding: 8px 6px; }
-  .odds-boost > .boost { flex-basis: 56px; }
+
+  /* Phone: stack the boxes instead of squeezing them side by side */
+  table.inputs, table.inputs tbody { display: block; }
+  table.inputs tr.head, table.inputs .stake-col.na { display: none; }
+  .phone-label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+  table.inputs td { padding: 0; }
+  #row1 { display: grid; gap: 10px; margin-bottom: 18px; }
+  #row2, #row3, #row4 {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    align-items: center; margin-bottom: 10px;
+  }
+  #label2::after, #label3::after, #label4::after {
+    content: " odds"; color: var(--muted); font-weight: normal;
+  }
+  .odds-boost { gap: 10px; }
+  .odds-boost > .boost { flex-basis: 95px; }
+
+  /* Smaller results table, so all five columns fit */
+  table.results { font-size: 0.75rem; }
+  table.results th, table.results td { padding: 8px 3px; }
+  table.results td:first-child { white-space: nowrap; }
+  table.results tr.group td, table.results td.na { white-space: normal; }
 }
 
 /* Results colours: each column gets its own colour */
@@ -140,3 +166,10 @@ table.results tr.total td { background: rgba(255, 255, 255, 0.06); }
 
 /* Profit / loss in bold */
 table.results .pos, table.results .neg { font-weight: bold; }
+
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .card { padding: 14px; }
+  table.results { font-size: 0.7rem; }
+}

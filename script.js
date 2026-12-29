@@ -24,7 +24,7 @@ function boostOdds(odds, boost) {
   return odds * (1 + boost / 100);
 }
 
-// Shows the new odds next to the "Odds" heading while typing.
+// Shows the new odds inside the odds box while typing.
 function showBoostedOdds() {
   const odds = readOdds(document.getElementById("odds1").value);
   const boost = readBoost();

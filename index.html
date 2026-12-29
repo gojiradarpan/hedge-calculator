@@ -43,19 +43,23 @@
     </div>
 
     <table class="inputs">
-      <tr><th></th><th id="stake-head">Stake (€)</th><th>
-        <div class="odds-boost">
-          <span>Odds <span id="new-odds"></span></span>
-          <span class="boost">Boost (%)</span>
-        </div>
+      <tr class="head"><th></th><th id="stake-head">Stake (€)</th><th>
+        <div class="odds-boost"><span>Odds</span><span class="boost">Boost (%)</span></div>
       </th></tr>
       <tr id="row1">
         <td id="label1">Original bet</td>
-        <td class="stake-col"><input id="stake" type="number" min="0" step="any" placeholder="e.g. 10"></td>
+        <td class="stake-col"><span class="phone-label">Stake (€)</span><input id="stake" type="number" min="0" step="any" placeholder="e.g. 10"></td>
         <td>
           <div class="odds-boost">
-            <input id="odds1" placeholder="e.g. 3.00" oninput="showBoostedOdds()">
-            <input id="boost" class="boost" placeholder="e.g. 15" aria-label="Odds boost (%)" oninput="showBoostedOdds()">
+            <div class="odds-box">
+              <span class="phone-label">Odds</span>
+              <input id="odds1" placeholder="e.g. 3.00" oninput="showBoostedOdds()">
+              <span id="new-odds"></span>
+            </div>
+            <div class="boost">
+              <span class="phone-label">Boost (%)</span>
+              <input id="boost" placeholder="e.g. 15" aria-label="Odds boost (%)" oninput="showBoostedOdds()">
+            </div>
           </div>
         </td>
       </tr>
