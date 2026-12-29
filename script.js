@@ -3,13 +3,35 @@ let outcomes = 2;
 const STEP = 0.01;
 
 const saved = {};
-const FIELDS = ["stake", "total", "favour", "odds1", "odds2", "odds3", "odds4"];
+const FIELDS = ["stake", "total", "favour", "odds1", "odds2", "odds3", "odds4", "boost"];
 
 
 function readOdds(text) {
   text = String(text).trim().replace(",", ".");
   if (text === "") return NaN;
   return Number(text);
+}
+
+// Reads the odds boost box. Empty means no boost (0%).
+function readBoost() {
+  const text = document.getElementById("boost").value.replace("%", "").trim();
+  if (text === "") return 0;
+  return readOdds(text);
+}
+
+// Example: odds 3.00 with a 15% boost = 3.00 * 1.15 = 3.45
+function boostOdds(odds, boost) {
+  return odds * (1 + boost / 100);
+}
+
+// Shows the new odds under the boost box while typing.
+function showBoostedOdds() {
+  const odds = readOdds(document.getElementById("odds1").value);
+  const boost = readBoost();
+  const show = odds > 1 && boost > 0;
+  document.getElementById("new-odds").textContent = show
+    ? "New odds: " + boostOdds(odds, boost).toFixed(3)
+    : "";
 }
 
 function euro(x) {
@@ -100,6 +122,7 @@ function loadTab() {
     }
   }
   document.getElementById("result").innerHTML = data ? data.result : "";
+  showBoostedOdds();
 }
 
 function setMode(m) {
@@ -159,6 +182,13 @@ function calculate() {
     box.innerHTML = `<div class="error">Please enter valid odds for every bet (decimal odds must be above 1).</div>`;
     return;
   }
+
+  const boost = readBoost();
+  if (isNaN(boost) || boost < 0) {
+    box.innerHTML = `<div class="error">Please enter a valid odds boost, like 15 for 15% (or leave it empty).</div>`;
+    return;
+  }
+  odds[0] = boostOdds(odds[0], boost);
 
   if (mode === "hedge") {
     calculateHedge(odds, step, box);

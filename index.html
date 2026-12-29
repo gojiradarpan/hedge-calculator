@@ -43,11 +43,15 @@
     </div>
 
     <table class="inputs">
-      <tr><th></th><th id="stake-head">Stake (€)</th><th>Odds</th></tr>
+      <tr><th></th><th id="stake-head">Stake (€)</th><th>Odds</th><th>Odds boost (%)</th></tr>
       <tr id="row1">
         <td id="label1">Original bet</td>
         <td class="stake-col"><input id="stake" type="number" min="0" step="any" placeholder="e.g. 10"></td>
-        <td><input id="odds1" placeholder="e.g. 3.00"></td>
+        <td><input id="odds1" placeholder="e.g. 3.00" oninput="showBoostedOdds()"></td>
+        <td class="boost-col">
+          <input id="boost" placeholder="e.g. 15" aria-label="Odds boost (%)" oninput="showBoostedOdds()">
+          <div id="new-odds"></div>
+        </td>
       </tr>
       <tr id="row2">
         <td id="label2">Hedge bet 1</td>

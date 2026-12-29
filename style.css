@@ -73,6 +73,12 @@ table.inputs { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
 table.inputs th { text-align: left; color: var(--muted); font-weight: normal; font-size: 0.85rem; padding: 6px; }
 table.inputs td { padding: 6px; }
 table.inputs td:first-child { white-space: nowrap; font-weight: bold; }
+/* The new odds sit just below the boost box, without moving the rows */
+.boost-col { position: relative; }
+#new-odds {
+  position: absolute; top: 100%; left: 8px;
+  color: var(--accent); font-size: 0.85rem; font-weight: bold;
+}
 .na { color: var(--muted); font-style: italic; }
 
 button.calc {
@@ -110,6 +116,10 @@ footer { color: #6b6860; font-size: 0.85rem; margin-top: 24px; text-align: cente
   h1 { font-size: 1.8rem; }
   .tabs { flex-wrap: wrap; }
   .grid { grid-template-columns: 1fr; }
+  table.inputs td, table.inputs th { padding: 6px 3px; }
+  table.inputs td:first-child { font-size: 0.85rem; }
+  table.inputs input { padding: 8px 6px; }
+  #new-odds { left: 3px; font-size: 0.75rem; }
 }
 
 /* Results colours: each column gets its own colour */
