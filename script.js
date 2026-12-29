@@ -30,8 +30,15 @@ function showBoostedOdds() {
   const boost = readBoost();
   const show = odds > 1 && boost > 0;
   document.getElementById("new-odds").textContent = show
-    ? "→ " + boostOdds(odds, boost).toFixed(3)
+    ? "→ " + oddsText(boostOdds(odds, boost))
     : "";
+}
+
+// Shows 2 to 4 decimals, only as many as needed: 2.42, 2.415, 2.4035
+function oddsText(x) {
+  let text = x.toFixed(4);
+  while (text.endsWith("0") && text.split(".")[1].length > 2) text = text.slice(0, -1);
+  return text;
 }
 
 function euro(x) {
@@ -286,7 +293,7 @@ function rows(names, stakes, odds) {
   let html = "";
   names.forEach((name, i) => {
     html += `<tr>
-      <td>${name}</td><td>${euro(stakes[i])}</td><td>${odds[i].toFixed(3)}</td>
+      <td>${name}</td><td>${euro(stakes[i])}</td><td>${oddsText(odds[i])}</td>
       <td>${euro(stakes[i] * odds[i])}</td><td>${profitCell(p.list[i])}</td></tr>`;
   });
   html += `<tr class="total"><td>Total staked</td><td>${euro(p.total)}</td><td></td><td></td><td></td></tr>`;
